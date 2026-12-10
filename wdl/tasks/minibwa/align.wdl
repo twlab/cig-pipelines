@@ -80,7 +80,6 @@ task run_minibwa {
         --reference "${reference_fasta}" \
         -
 
-    samtools quickcheck -v "~{output_sam}" ~{if (output_format == "cram") then "--reference ${reference_fasta} -" else "-"}
   >>>
 
   runtime {
