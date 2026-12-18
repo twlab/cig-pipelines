@@ -30,7 +30,7 @@ task run_genotyper {
      String sample
      File fastq
      File index
-     String params
+     String? params = ""
      RunEnv runenv
   }
 
