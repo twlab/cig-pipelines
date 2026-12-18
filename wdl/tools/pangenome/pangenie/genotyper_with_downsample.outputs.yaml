@@ -1,0 +1,7 @@
+pangenie_genotyper.downsample:
+  - fastq
+  - depth_summary
+pangenie_genotyper.run_genotyper:
+  - vcf
+  - vcf_tbi
+  - histo

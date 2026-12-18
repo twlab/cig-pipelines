@@ -1,0 +1,19 @@
+{
+  "pangenie_genotyper.sample": "{{SAMPLE}}",
+  "pangenie_genotyper.sam": "{{SAM}}",
+  "pangenie_genotyper.sai": "{{SAI}}",
+  "pangenie_genotyper.reference": "{{REF}}",
+  "pangenie_genotyper.index": "{{INDEX}}",
+  "pangenie_genotyper.coverage": "{{COVERAGE}}",
+  "pangenie_genotyper.downsample_spec": {
+    "docker": "mgibio/samtools:v1.24",
+    "cpu": "12",
+    "memory": "48"
+  },
+  "pangenie_genotyper.pangenie_spec": {
+    "params": "{{PARAMS}}",
+    "docker": "mgibio/pangenie:v4.2.1",
+    "cpu": 8,
+    "memory": 60
+  }
+}
