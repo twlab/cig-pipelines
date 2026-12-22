@@ -7,6 +7,7 @@
   "minibwa_align.platform_unit": "{{PU}}",
   "minibwa_align.platform": "ILLUMINA",
   "minibwa_align.output_sam": "{{OUTPUT_SAM}}",
+  "minibwa_align.params": "{{PARAMS}}",
   "minibwa_align.docker": "mgibio/minibwa:0.4",
   "minibwa_align.cpu": 12,
   "minibwa_align.memory": 72

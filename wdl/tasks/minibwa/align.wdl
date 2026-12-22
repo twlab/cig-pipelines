@@ -28,11 +28,6 @@ task run_minibwa {
   command <<<
     set -euo pipefail
 
-    if [ "~{length(fastqs)}" -ne 2 ]; then
-      echo "ERROR: minibwa paired-end mapping requires exactly two FASTQ files." >&2
-      exit 1
-    fi
-
     if [ "~{length(idx_files)}" -ne 3 ]; then
       echo "ERROR: Expected FASTA, L2B, and MBW inputs." >&2
       exit 1
@@ -52,9 +47,7 @@ task run_minibwa {
     for required_file in \
       "${reference_fasta}" \
       "${reference_fasta}.l2b" \
-      "${reference_fasta}.mbw" \
-      "~{fastqs[0]}" \
-      "~{fastqs[1]}"
+      "${reference_fasta}.mbw"
     do
       if [ ! -s "${required_file}" ]; then
         echo "ERROR: Missing or empty input: ${required_file}" >&2
@@ -69,8 +62,7 @@ task run_minibwa {
       -R '@RG\tID:~{rg_id}\tLB:~{library}\tSM:~{sample}\tPL:~{platform}\tPU:~{platform_unit}' \
       ~{minibwa_params} \
       "${reference_fasta}" \
-      "~{fastqs[0]}" \
-      "~{fastqs[1]}" \
+      "~{sep=' ' fastqs}" \
     | samtools sort \
         -@ ~{sort_cpu} \
         -m "~{sort_memory}"G \
